@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登录 · 颍上风华 — EXPLORE FUYANG</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/design.css">
+<link rel="stylesheet" href="/css/login.css">
+<link rel="stylesheet" href="/css/final.css">
+<script>/* 深色模式预置：避免首帧闪烁（跟随系统 + 手动记忆） */
+(function(){try{var p=localStorage.getItem('fy_theme')||'';
+var d=p?p==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();
+</script>
+</head>
+<body data-mode="visitor">
+<div id="login-root"></div>
+<!-- 本地第三方库（static/lib/，加载失败时各模块自动降级） -->
+<script src="/lib/three.min.js"></script>
+<script src="/lib/echarts.min.js"></script>
+<script src="/lib/lucide.min.js"></script>
+<script src="/lib/qrcode.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/fx.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* ============================================================
+   颍上风华 · EXPLORE FUYANG — 设计系统
+   Apple iOS 26 Liquid Glass × Airbnb × 高级旅行杂志
+   ============================================================ */
+:root{
+  --brand:#14A89A; --brand-deep:#0E8578; --accent:#3478F6;
+  --ink:#10202D; --body:#354450; --muted:#778593; --faint:#9DB0BE;
+  --bg:#F7F9FB; --surface:#FFFFFF; --line:#E8EDF2; --tint:#E7F7F4;
+  --rose:#FF536B; --star:#FFB547; --ok:#16B981; --warn:#F2A744; --danger:#E5484D;
+  --glass:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.5);
+  --glass-dark:rgba(20,35,46,.2);
+  --r-s:14px; --r-m:20px; --r-l:28px; --r-pill:999px;
+  --shadow-s:0 2px 10px rgba(16,32,45,.05),0 1px 3px rgba(16,32,45,.04);
+  --shadow-m:0 12px 32px rgba(16,32,45,.09),0 3px 10px rgba(16,32,45,.05);
+  --shadow-l:0 28px 64px rgba(16,32,45,.16),0 8px 24px rgba(16,32,45,.08);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:"PingFang SC","Noto Sans SC","Microsoft YaHei",Inter,Manrope,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --wrap:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--body);background:var(--bg);font-size:15.5px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+::selection{background:rgba(20,168,154,.22)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+h1,h2,h3{color:var(--ink);font-weight:600;line-height:1.22;letter-spacing:-.01em}
+.eyebrow{font-size:12px;letter-spacing:.32em;color:var(--brand);font-weight:600;text-transform:uppercase}
+.sec{padding:clamp(64px,8vw,112px) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(30px,3.4vw,42px);margin-top:10px}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:560px}
+.more-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);font-size:15px;white-space:nowrap;transition:color .2s var(--ease)}
+.more-link:hover{color:var(--brand-deep)}
+.more-link svg{transition:transform .25s var(--ease)}
+.more-link:hover svg{transform:translate(2px,-2px)}
+
+/* ---------- 图标 ---------- */
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:16px;height:16px}.ic.lg{width:24px;height:24px}
+
+/* ---------- Logo：极简文峰塔单线 SVG ---------- */
+.logo{display:inline-flex;align-items:center;gap:11px;color:#fff}
+.logo svg{height:38px;width:auto;flex:none}
+.logo .lt{line-height:1.15;text-align:left}
+.logo .lt b{display:block;font-size:18px;font-weight:600;letter-spacing:.06em;color:inherit}
+.logo .lt span{display:block;font-size:9px;letter-spacing:2.6px;opacity:.72;font-weight:500;margin-top:2px}
+.logo.dark{color:var(--ink)}
+.logo.only-icon svg{height:34px}
+
+/* ---------- Liquid Glass ---------- */
+.glass{position:relative;background:var(--glass);
+  -webkit-backdrop-filter:blur(28px) saturate(165%);backdrop-filter:blur(28px) saturate(165%);
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -12px 24px rgba(255,255,255,.06),
+    0 18px 44px rgba(10,26,38,.18),0 4px 14px rgba(10,26,38,.1)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.05) 34%,transparent 55%,rgba(255,255,255,.1) 100%);
+  opacity:.75;transition:opacity .35s var(--ease)}
+.glass:hover::before{opacity:1}
+.glass-light{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -10px 22px rgba(20,168,154,.05),
+    0 24px 56px rgba(16,32,45,.14),0 6px 18px rgba(16,32,45,.07)}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;
+  border-radius:var(--r-pill);font-size:15.5px;font-weight:600;transition:all .22s var(--ease);white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-white{background:#fff;color:var(--ink);box-shadow:0 10px 28px rgba(10,26,38,.22)}
+.btn-white:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(10,26,38,.26)}
+.btn-glass{color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-glass:hover{background:rgba(255,255,255,.26)}
+.btn-brand{background:var(--brand);color:#fff;box-shadow:0 10px 26px rgba(20,168,154,.32)}
+.btn-brand:hover{background:var(--brand-deep);transform:translateY(-1px)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#1B3448}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:#CBD8E2;box-shadow:var(--shadow-s)}
+.btn.sm{height:42px;padding:0 20px;font-size:14.5px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;
+  transition:all .22s var(--ease);color:inherit}
+.icon-btn:active{transform:scale(.94)}
+
+/* ---------- 标签 / 评分 / 头像 ---------- */
+.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:var(--r-pill);
+  font-size:12.5px;font-weight:500;background:var(--tint);color:var(--brand-deep)}
+.tag.glass-tag{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.4);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.stars{display:inline-flex;align-items:center;gap:2px;color:var(--star)}
+.stars svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.stars .dim{color:#D9E2EA}
+.avatar{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:600;font-size:16px;background:linear-gradient(135deg,#2BB7A6,#3478F6);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.fav-btn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;z-index:3;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  background:rgba(20,35,46,.22);border:1px solid rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:all .22s var(--ease)}
+.fav-btn:hover{transform:scale(1.08)}
+.fav-btn:active{transform:scale(.92)}
+.fav-btn.on{color:var(--rose)}
+.fav-btn.on svg{fill:var(--rose);stroke:var(--rose)}
+
+/* ---------- Toast / Modal / Sheet ---------- */
+#toast-root{position:fixed;top:22px;right:22px;z-index:200;display:flex;flex-direction:column;gap:10px}
+.toast{display:flex;align-items:center;gap:10px;background:rgba(16,32,45,.92);color:#fff;
+  padding:13px 20px;border-radius:16px;font-size:14.5px;box-shadow:var(--shadow-l);
+  animation:toast-in .38s var(--ease)}
+.toast.err{background:rgba(190,40,50,.94)}
+.toast .ic{color:#3EDBB8}.toast.err .ic{color:#FFB3BA}
+@keyframes toast-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.modal-mask{position:fixed;inset:0;z-index:150;background:rgba(13,26,38,.44);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;padding:20px;animation:fade-in .25s var(--ease)}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:26px;max-width:520px;width:100%;padding:32px;
+  box-shadow:var(--shadow-l);animation:modal-in .34s var(--ease);max-height:90vh;overflow:auto}
+@keyframes modal-in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.sheet-mask{position:fixed;inset:0;z-index:150;background:rgba(13,26,38,.4);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade-in .25s var(--ease)}
+.sheet{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:151;width:min(480px,calc(100vw - 28px));
+  border-radius:30px;padding:22px;animation:sheet-in .4s var(--ease);color:var(--ink)}
+@keyframes sheet-in{from{opacity:0;transform:translate(-50%,36px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- 表单 ---------- */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.input{width:100%;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.75);
+  padding:0 16px;outline:none;transition:all .2s var(--ease)}
+textarea.input{height:auto;padding:14px 16px;resize:vertical;line-height:1.6}
+.input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(20,168,154,.16);background:#fff}
+.input.err{border-color:var(--danger);box-shadow:0 0 0 4px rgba(229,72,77,.12)}
+.field .hint{font-size:12.5px;color:var(--danger);margin-top:6px;display:none}
+.field.invalid .hint{display:block}
+.seg{display:flex;background:rgba(16,32,45,.06);border-radius:var(--r-pill);padding:4px;position:relative}
+.seg button{flex:1;height:42px;border-radius:var(--r-pill);font-weight:600;font-size:15px;color:var(--muted);
+  transition:all .28s var(--ease);position:relative;z-index:1}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(16,32,45,.12)}
+.switch{position:relative;width:48px;height:29px;border-radius:var(--r-pill);background:#D9E2EA;transition:background .25s var(--ease);flex:none}
+.switch::after{content:"";position:absolute;top:2.5px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 8px rgba(16,32,45,.2);transition:transform .28s var(--ease)}
+.switch.on{background:var(--brand)}
+.switch.on::after{transform:translateX(19px)}
+
+/* ---------- 骨架 / 空状态 ---------- */
+.skel{border-radius:var(--r-m);background:linear-gradient(100deg,#EDF2F6 40%,#F7FAFC 50%,#EDF2F6 60%);
+  background-size:200% 100%;animation:skel 1.3s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.empty{text-align:center;padding:72px 20px;color:var(--muted)}
+.empty .ic{width:52px;height:52px;color:var(--faint);margin:0 auto 16px}
+.empty h3{font-size:20px;margin-bottom:8px}
+
+/* ---------- 入场动画 ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ===== 第三轮精修：清澈液态玻璃材质 ===== */
+:root{--glass:rgba(255,255,255,.12);--wrap:1360px}
+.glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);
+  -webkit-backdrop-filter:blur(28px) saturate(145%);backdrop-filter:blur(28px) saturate(145%);
+  box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12)}
+.glass::before{background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.04) 36%,transparent 58%,rgba(255,255,255,.10) 100%);opacity:.65}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);
+  background:radial-gradient(420px 160px at var(--mx,50%) -20%,rgba(255,255,255,.30),transparent 65%)}
+.glass:hover::after{opacity:1}
+.glass-light{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.65);
+  -webkit-backdrop-filter:blur(28px) saturate(145%);backdrop-filter:blur(28px) saturate(145%);
+  box-shadow:0 8px 32px rgba(16,32,45,.10),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.25)}
+.logo svg{height:40px}.logo .lt span{font-size:10px;letter-spacing:2.2px}
+.btn:active{transform:scale(.97)}
+.spot-card,.bento-card,.route-card,.culture-card{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.spot-card:hover,.route-card:hover,.culture-card:hover{transform:translateY(-4px)}
+.spot-card .sc-img img,.bento-card>img,.route-card>img,.culture-card>img{transition:transform .7s var(--ease)}
+.spot-card:hover .sc-img img,.bento-card:hover>img,.route-card:hover>img,.culture-card:hover>img{transform:scale(1.045)}
+.fav-btn.on{animation:fav-pop .45s var(--ease)}
+@keyframes fav-pop{0%{transform:scale(.8)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+.user-menu{border-radius:24px!important;animation:menu-in .32s var(--ease);transform-origin:top right}
+@keyframes menu-in{from{opacity:0;transform:scale(.94) translateY(-6px)}to{opacity:1;transform:none}}
+img{background:#E9EFF3}
+
+/* ===== 全站精修：湖光漫游设计变量与基础修复 ===== */
+:root{
+  --bg-main:#F5F9FB; --bg-mint:#E1F3EF; --bg-lake:#E2EFFA; --bg-cloud:#ECF3FA;
+  --bg-jade:#E7F4ED; --bg-culture:#F9F5EC; --bg-food:#FCF1E3;
+  --primary:#14A89A; --primary-dark:#087F76; --accent-blue:#3478F6;
+  --text-primary:#10202D; --text-secondary:#607487; --deep-lake:#102B37;
+  --rating:#FFB443; --like:#FF5364; --nav-h:72px; --nav-top:24px;
+  --brand:var(--primary); --brand-deep:var(--primary-dark); --star:var(--rating);
+  --rose:var(--like); --ink:var(--text-primary); --muted:var(--text-secondary);
+}
+html{scroll-padding-top:calc(var(--nav-h) + var(--nav-top) + 16px)}
+body{background:
+  radial-gradient(ellipse 90% 60% at 8% 4%,rgba(132,216,200,.20),transparent 52%),
+  radial-gradient(ellipse 80% 55% at 94% 30%,rgba(157,205,240,.16),transparent 55%),
+  linear-gradient(180deg,#F7FAFC 0%,#EFF7F6 55%,#F7FAFC 100%)}
+/* 关键修复：玻璃按压缩放不得覆盖导航的 translateX(-50%)，否则 mousedown 跳位、click 丢失 */
+.nav.glass:active{transform:translateX(-50%)}
+.btn:active{transform:scale(.97)}
+/* 头像：首字绝对居中 */
+.avatar{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  overflow:hidden;color:#fff;font-weight:600;line-height:1;text-align:center}
+.avatar .avatar-ch{display:block;line-height:1;transform:translateY(.5px)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+/* 星级：已评金、未评浅灰 */
+.stars svg.on{color:var(--rating);fill:var(--rating)}
+.stars svg.dim{color:#DCE3EB;fill:#DCE3EB}
+/* 收藏=湖青书签，点赞=珊瑚红心 */
+.fav-btn.on{color:#fff;background:var(--primary);border-color:rgba(255,255,255,.6)}
+.fav-btn.on svg{fill:#fff;stroke:#fff}
+
+/* 液态玻璃组件体系（可复用，按场景调参） */
+.glass-nav{background:rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%);border:1px solid rgba(255,255,255,.30)}
+.glass-panel{background:rgba(255,255,255,.48);backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%);border:1px solid rgba(255,255,255,.58);box-shadow:0 8px 32px rgba(25,60,75,.08),inset 0 1px 0 rgba(255,255,255,.85)}
+.glass-button{background:rgba(255,255,255,.42);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.55);transition:transform .12s var(--ease),background .2s}
+.glass-button:active{transform:scale(.97)}
+.glass-search{background:rgba(255,255,255,.55);backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 36px rgba(25,60,75,.10)}
+.glass-dropdown{background:rgba(248,251,252,.72);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);border:1px solid rgba(255,255,255,.65)}
+.glass-modal{background:rgba(255,255,255,.78);backdrop-filter:blur(32px) saturate(150%);-webkit-backdrop-filter:blur(32px) saturate(150%);border:1px solid rgba(255,255,255,.7)}
+.glass-tag{background:rgba(16,32,45,.42);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.28);color:#fff}
+.glass-float{background:rgba(255,255,255,.6);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 28px rgba(25,60,75,.12)}
+@supports not (backdrop-filter:blur(1px)){.glass-panel,.glass-search,.glass-dropdown,.glass-modal,.glass-float{background:rgba(255,255,255,.94)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
